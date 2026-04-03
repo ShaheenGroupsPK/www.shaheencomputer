@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>شاہین کمپیوٹر سینٹر | لائیو</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; margin: 0; text-align: center; }
+        .nav { background: #0f172a; color: white; padding: 20px; font-weight: bold; display: flex; justify-content: space-between; }
+        .container { max-width: 500px; margin: 20px auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .admin-btn { cursor: pointer; font-size: 0.7rem; color: #aaa; }
+        #adminPanel { display: none; background: #eee; padding: 20px; margin-top: 20px; border-radius: 10px; }
+        input, textarea { width: 90%; padding: 10px; margin: 5px 0; border: 1px solid #ccc; border-radius: 5px; }
+        .post-img { width: 100%; border-radius: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <span>شاہین کمپیوٹر سینٹر</span>
+    <span class="admin-btn" onclick="checkPass()">🔐 لاگ ان</span>
+</div>
+
+<div class="container">
+    <h2 id="viewTitle">خوش آمدید!</h2>
+    <p id="viewDesc">شاہین کمپیوٹر سینٹر لودھراں کی لائیو ویب سائٹ۔</p>
+    <img id="viewImg" src="https://via.placeholder.com/400x200" class="post-img">
+    
+    <div id="adminPanel">
+        <h3>ایڈمن کنٹرول</h3>
+        <input type="text" id="inTitle" placeholder="عنوان">
+        <textarea id="inDesc" placeholder="تفصیل"></textarea>
+        <input type="file" id="inImg" accept="image/*">
+        <button onclick="update()">اپڈیٹ کریں</button>
+    </div>
+</div>
+
+<script>
+    function checkPass() {
+        if(prompt("پاس ورڈ؟") === "shaheen786") {
+            document.getElementById('adminPanel').style.display = 'block';
+        }
+    }
+
+    function update() {
+        const t = document.getElementById('inTitle').value;
+        const d = document.getElementById('inDesc').value;
+        const f = document.getElementById('inImg').files[0];
+        
+        const r = new FileReader();
+        r.onload = function(e) {
+            document.getElementById('viewTitle').innerText = t;
+            document.getElementById('viewDesc').innerText = d;
+            document.getElementById('viewImg').src = e.target.result;
+            localStorage.setItem('s_t', t);
+            localStorage.setItem('s_d', d);
+            localStorage.setItem('s_i', e.target.result);
+            alert("سائٹ اپڈیٹ ہوگئی!");
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+        r.readAsDataURL(f);
+    }
+
+    window.onload = function() {
+        if(localStorage.getItem('s_t')) {
+            document.getElementById('viewTitle').innerText = localStorage.getItem('s_t');
+            document.getElementById('viewDesc').innerText = localStorage.getItem('s_d');
+            document.getElementById('viewImg').src = localStorage.getItem('s_i');
+        }
+    }
+</script>
+</body>
+</html>
